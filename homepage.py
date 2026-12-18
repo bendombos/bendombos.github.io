@@ -178,7 +178,6 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; border-ra
 main { min-height: calc(100vh - 182px); padding-bottom: 5rem }
 .page { display: none; padding-top: 3rem; scroll-margin-top: 100vh }
 .page.active { display: block }
-.eyebrow { margin-bottom: 1rem; color: var(--blue); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase }
 
 .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 4rem; padding-bottom: 2.5rem }
 .hero h1 { margin-bottom: 1rem }
@@ -199,7 +198,7 @@ main { min-height: calc(100vh - 182px); padding-bottom: 5rem }
 .research li::marker { color: var(--blue) }
 
 .group { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line) }
-h1 + .group { margin-top: 2.75rem }
+.group:first-child { padding-top: 0; border-top: 0 }
 .group h2 { padding-top: .35rem; color: var(--muted); font: 600 .87rem/1.25 Inter, 'Segoe UI', Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase }
 .paper + .paper { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line) }
 .paper h3 { margin-bottom: .55rem }
@@ -212,7 +211,7 @@ sup { top: -.65em }
 .note { width: calc(50% - .7rem); margin: 1.5rem 0 4rem; padding: 1.8rem 2rem 1.6rem; background: var(--wash); border-top: 3px solid var(--blue) }
 .note h3 { margin-bottom: .55rem; font-size: 1.7rem; line-height: 1.25 }
 .note p { margin-bottom: 1rem; color: var(--muted); line-height: 1.75 }
-.note .size { margin: 0; font-size: .85rem }
+.note p:last-child { margin-bottom: 0 }
 .teaching { margin: .75rem 0 2rem; color: var(--muted) }
 .course { display: grid; grid-template-columns: 185px minmax(0, 1fr) 160px; gap: 2rem; padding: 1.55rem 0; border-bottom: 1px solid var(--line) }
 .teaching + .course { border-top: 1px solid var(--line) }
@@ -222,7 +221,7 @@ sup { top: -.65em }
 .course > div:last-child { padding-top: .25rem; color: var(--muted); font-size: .9rem; text-align: right }
 
 .talk { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2.25rem; padding: 1.9rem 0; border-bottom: 1px solid var(--line) }
-h1 + .talk { margin-top: 2.7rem; border-top: 1px solid var(--line) }
+.talk:first-child { padding-top: 0 }
 .talk > div:first-child { color: var(--muted); font-size: .94rem; line-height: 1.6 }
 .talk strong { display: block; color: var(--blue); font-size: 1rem; font-weight: 500 }
 .talk h3 { margin-bottom: .4rem; font-size: 1.45rem }
@@ -318,9 +317,9 @@ pdfs = sorted((HERE / "files").glob("*.pdf"), key=lambda pdf: pdf.stat().st_mtim
 name, *info = entries(NOTES)[0]
 if pdfs:
     name = f'<a href="files/{quote(pdfs[-1].name)}">{name}</a>'
-    size = f'<p class="size">PDF · {pdfs[-1].stat().st_size / 1048576:.1f} MB</p>'
+    missing = ""
 else:
-    size = '<p class="missing">Put the PDF of the notes into the folder "files".</p>'
+    missing = '<p class="missing">Put the PDF of the notes into the folder "files".</p>'
 
 biography = "".join(f"<p>{' '.join(lines)}</p>" for lines in entries(BIOGRAPHY))
 description = re.sub("<.+?>", "", biography.split("</p>")[0]).replace('"', "&quot;")
@@ -351,15 +350,13 @@ page.write_text(f"""<!doctype html>
 <div class="research"><div><h2>Research interests</h2><p>My interests lie broadly in algebraic combinatorics.</p></div><ul>{interests}</ul></div>
 </section>
 <section id="papers" class="page">
-<p class="eyebrow">Research</p><h1>Papers</h1>
 {papers("Preprints", PREPRINTS)}{papers("Published", PUBLISHED)}</section>
 <section id="teaching" class="page">
-<p class="eyebrow">Resources &amp; courses</p><h1>Teaching &amp; notes</h1>
-<div class="note">{body(name, *info)}{size}</div>
+<h2>Notes</h2>
+<div class="note">{body(name, *info)}{missing}</div>
 <h2>Teaching at the University of Geneva</h2><p class="teaching">{typeset(TEACHING)}</p>
 {"".join(course(*lines) for lines in entries(COURSES))}</section>
 <section id="talks" class="page">
-<p class="eyebrow">Conferences &amp; seminars</p><h1>Talks</h1>
 {"".join(talk(*lines) for lines in entries(TALKS))}</section>
 </main>
 <footer><div class="shell">© {date.today().year} {NAME}</div></footer>

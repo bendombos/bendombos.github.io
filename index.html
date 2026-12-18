@@ -34,7 +34,6 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; border-ra
 main { min-height: calc(100vh - 182px); padding-bottom: 5rem }
 .page { display: none; padding-top: 3rem; scroll-margin-top: 100vh }
 .page.active { display: block }
-.eyebrow { margin-bottom: 1rem; color: var(--blue); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase }
 
 .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 4rem; padding-bottom: 2.5rem }
 .hero h1 { margin-bottom: 1rem }
@@ -55,7 +54,7 @@ main { min-height: calc(100vh - 182px); padding-bottom: 5rem }
 .research li::marker { color: var(--blue) }
 
 .group { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line) }
-h1 + .group { margin-top: 2.75rem }
+.group:first-child { padding-top: 0; border-top: 0 }
 .group h2 { padding-top: .35rem; color: var(--muted); font: 600 .87rem/1.25 Inter, 'Segoe UI', Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase }
 .paper + .paper { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line) }
 .paper h3 { margin-bottom: .55rem }
@@ -68,7 +67,7 @@ sup { top: -.65em }
 .note { width: calc(50% - .7rem); margin: 1.5rem 0 4rem; padding: 1.8rem 2rem 1.6rem; background: var(--wash); border-top: 3px solid var(--blue) }
 .note h3 { margin-bottom: .55rem; font-size: 1.7rem; line-height: 1.25 }
 .note p { margin-bottom: 1rem; color: var(--muted); line-height: 1.75 }
-.note .size { margin: 0; font-size: .85rem }
+.note p:last-child { margin-bottom: 0 }
 .teaching { margin: .75rem 0 2rem; color: var(--muted) }
 .course { display: grid; grid-template-columns: 185px minmax(0, 1fr) 160px; gap: 2rem; padding: 1.55rem 0; border-bottom: 1px solid var(--line) }
 .teaching + .course { border-top: 1px solid var(--line) }
@@ -78,7 +77,7 @@ sup { top: -.65em }
 .course > div:last-child { padding-top: .25rem; color: var(--muted); font-size: .9rem; text-align: right }
 
 .talk { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2.25rem; padding: 1.9rem 0; border-bottom: 1px solid var(--line) }
-h1 + .talk { margin-top: 2.7rem; border-top: 1px solid var(--line) }
+.talk:first-child { padding-top: 0 }
 .talk > div:first-child { color: var(--muted); font-size: .94rem; line-height: 1.6 }
 .talk strong { display: block; color: var(--blue); font-size: 1rem; font-weight: 500 }
 .talk h3 { margin-bottom: .4rem; font-size: 1.45rem }
@@ -122,13 +121,12 @@ footer .shell { padding: 2.4rem 0 }
 <div class="research"><div><h2>Research interests</h2><p>My interests lie broadly in algebraic combinatorics.</p></div><ul><li>Andrews–Gordon-type identities</li><li>Combinatorial models for affine crystals</li><li>Tableau statistics and q,t-combinatorics</li></ul></div>
 </section>
 <section id="papers" class="page">
-<p class="eyebrow">Research</p><h1>Papers</h1>
 <div class="group"><h2>Preprints</h2><div><article class="paper"><h3>Grounded partitions of type A<sub>n</sub><sup>(1)</sup> at level ℓ, Andrews–Gordon type identities and cylindric partitions</h3><p>With <a href="https://www.unige.ch/~doussej/">Jehanne Dousse</a> and <a href="https://jihyeugjang.github.io/">Jihyeug Jang</a></p><div class="links"><a href="https://arxiv.org/abs/2612.18559">arXiv:2612.18559</a></div></article><article class="paper"><h3>A<sub>1</sub><sup>(1)</sup>-Grounded partitions at levels 1 and 2, Part II: affine crystal structure</h3><p>With <a href="https://jihyeugjang.github.io/">Jihyeug Jang</a></p><div class="links"><a href="https://arxiv.org/abs/2611.17443">arXiv:2611.17443</a></div></article><article class="paper"><h3>A<sub>1</sub><sup>(1)</sup>-Grounded partitions at levels 1 and 2, Part I: bijections</h3><p>With <a href="https://jihyeugjang.github.io/">Jihyeug Jang</a></p><div class="links"><a href="https://arxiv.org/abs/2508.02664">arXiv:2508.02664</a></div></article></div></div>
 <div class="group"><h2>Published</h2><div><article class="paper"><h3>A New Grounded Partition Identity of Type D<sub>4</sub><sup>(3)</sup></h3><p>Symmetry, Integrability and Geometry: Methods and Applications (SIGMA) 22 (2026), 042, 17 pp.</p><div class="links"><a href="https://arxiv.org/abs/2410.21879">arXiv:2410.21879</a><a href="https://sigma-journal.com/2026/042/">Journal article</a><a href="https://doi.org/10.3842/SIGMA.2026.042">DOI</a></div></article></div></div>
 </section>
 <section id="teaching" class="page">
-<p class="eyebrow">Resources &amp; courses</p><h1>Teaching &amp; notes</h1>
-<div class="note"><h3><a href="files/combi%20notes.pdf">Combinatorics notes</a></h3><p>These notes are updated from time to time.</p><p class="size">PDF · 0.1 MB</p></div>
+<h2>Notes</h2>
+<div class="note"><h3><a href="files/combi%20notes.pdf">Combinatorics notes</a></h3><p>These notes are updated from time to time.</p></div>
 <h2>Teaching at the University of Geneva</h2><p class="teaching">I taught the exercise classes and helped design the exercise sheets for the following courses.</p>
 <article class="course"><div>Autumn 2026</div><div><h3>Algebraic combinatorics</h3><p>Lecturer: Jehanne Dousse</p></div><div>MSc course<br>English</div></article>
 <article class="course"><div>Autumn 2026</div><div><h3>Modular forms</h3><p>Lecturer: András Szenes</p></div><div>MSc course<br>English</div></article>
@@ -139,7 +137,6 @@ footer .shell { padding: 2.4rem 0 }
 <article class="course"><div>Autumn 2024</div><div><h3>Modular forms</h3><p>Lecturer: András Szenes</p></div><div>MSc course<br>English</div></article>
 </section>
 <section id="talks" class="page">
-<p class="eyebrow">Conferences &amp; seminars</p><h1>Talks</h1>
 <article class="talk"><div><strong>University of Geneva</strong>Informal Seminar<br>April 2026</div><div><h3>Two statistics on words</h3></div></article>
 <article class="talk"><div><strong>Rényi Institute</strong>Analysis Seminar · Budapest<br>April 2026</div><div><h3>Grounded partitions at level 2: bijections and affine crystal structure</h3><p>Based on joint work with Jihyeug Jang.</p></div></article>
 <article class="talk"><div><strong>SLC 95</strong>Lyon<br>March 2026</div><div><h3>Affine crystal graphs on grounded partitions</h3><p>Based on joint work with Jihyeug Jang.</p><div class="links"><a href="https://www.mat.univie.ac.at/~slc/wpapers/s95vortrag/Dombos.pdf">Slides</a></div></div></article>
