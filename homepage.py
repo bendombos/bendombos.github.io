@@ -11,6 +11,8 @@
 
 NAME    = "Benedek Dombos"
 PICTURE = "files/profile-picture.jpg"
+EMAIL   = "dombos.tab@gmail.com"
+ADDRESS = "https://bendombos.github.io/"
 
 BIOGRAPHY = """
 I’m a PhD candidate in mathematics at the University of Geneva.
@@ -25,21 +27,21 @@ my advisor was [József Lőrinczi](https://scholar.google.com/citations?user=i2s
 INTERESTS = """
 Andrews–Gordon-type identities
 Combinatorial models for affine crystals
-Statistics on words
+Tableau statistics and q,t-combinatorics
 """
 
 # title / authors or journal / links
 PREPRINTS = """
 Grounded partitions of type A_n^(1) at level ℓ, Andrews–Gordon type identities and cylindric partitions
-With Jehanne Dousse and Jihyeug Jang
+With [Jehanne Dousse](https://www.unige.ch/~doussej/) and [Jihyeug Jang](https://jihyeugjang.github.io/)
 arXiv:2612.18559
 
 A_1^(1)-Grounded partitions at levels 1 and 2, Part II: affine crystal structure
-With Jihyeug Jang
+With [Jihyeug Jang](https://jihyeugjang.github.io/)
 arXiv:2611.17443
 
 A_1^(1)-Grounded partitions at levels 1 and 2, Part I: bijections
-With Jihyeug Jang
+With [Jihyeug Jang](https://jihyeugjang.github.io/)
 arXiv:2508.02664
 """
 
@@ -58,6 +60,12 @@ TEACHING = "I taught the exercise classes and helped design the exercise sheets 
 
 # semester / course / lecturer / level / language
 COURSES = """
+Autumn 2026
+Algebraic combinatorics
+Lecturer: Jehanne Dousse
+MSc course
+English
+
 Autumn 2026
 Modular forms
 Lecturer: András Szenes
@@ -95,42 +103,50 @@ MSc course
 English
 """
 
-# conference or institute / seminar, place / title / further lines
+# conference or institute / seminar, place / month year / title / further lines
 TALKS = """
+University of Geneva
+Informal Seminar
+April 2026
+Two statistics on words
+
+Rényi Institute
+Analysis Seminar · Budapest
+April 2026
+Grounded partitions at level 2: bijections and affine crystal structure
+Based on joint work with Jihyeug Jang.
+
 SLC 95
 Lyon
+March 2026
 Affine crystal graphs on grounded partitions
 Based on joint work with Jihyeug Jang.
 [Slides](https://www.mat.univie.ac.at/~slc/wpapers/s95vortrag/Dombos.pdf)
 
-Rényi Institute
-Analysis Seminar · Budapest
-Grounded partitions at level 2: bijections and affine crystal structure
+University of Geneva
+Graduate Seminar
+October 2025
+Grounded partitions at level 2
 Based on joint work with Jihyeug Jang.
 
 SLC 94
 Bad Boll
+September 2025
 Bijection between grounded partitions and overpartitions
 Based on joint work with Jihyeug Jang.
+[Slides](https://www.mat.univie.ac.at/~slc/wpapers/s94vortrag/Dombos.pdf)
 
 ACA 2025
 Heraklion, Crete
+July 2025
 Decomposition of affine crystals in levels 1 and 2
 Based on joint work with Jihyeug Jang.
 
 ICJ, Lyon
 Séminaire de Combinatoire et Théorie des Nombres
-Decomposition of affine crystals at levels 1 and 2
+June 2025
+Affine crystals at levels 1 and 2
 Based on joint work with Jihyeug Jang.
-
-University of Geneva
-Graduate Seminar
-Affine crystal graphs on grounded partitions
-Based on joint work with Jihyeug Jang.
-
-University of Geneva
-Informal Seminar
-Major index and inversions
 """
 
 # --- STYLE -------------------------------------------------------------------
@@ -168,9 +184,12 @@ main { min-height: calc(100vh - 182px); padding-bottom: 5rem }
 .hero h1 { margin-bottom: 1rem }
 .hero p { max-width: 570px; line-height: 1.75 }
 .hero p + p { margin-top: 1.75rem }
-.hero a { color: var(--ink); text-decoration-color: #a7b1c5 }
-.hero a:hover { color: var(--blue); text-decoration-color: var(--blue) }
-.hero img { width: 270px; height: 270px; object-fit: cover; border-radius: 4px }
+.hero a, .paper p a { color: inherit; text-decoration-color: #a7b1c5 }
+.hero a:hover, .paper p a:hover { color: var(--blue); text-decoration-color: var(--blue) }
+.portrait { flex: none; width: 270px }
+.portrait img { display: block; width: 270px; height: 270px; object-fit: cover; border-radius: 4px }
+.portrait address { margin-top: 1.4rem; font-style: normal; font-size: .95rem; overflow-wrap: anywhere }
+.portrait span { display: block; margin-bottom: .15rem; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase }
 .research { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; border-top: 1px solid var(--line); padding-top: 2.75rem }
 .research h2 { margin-bottom: 1.5rem }
 .research p { max-width: 280px; color: var(--muted) }
@@ -193,10 +212,7 @@ sup { top: -.65em }
 .note { width: calc(50% - .7rem); margin: 1.5rem 0 4rem; padding: 1.8rem 2rem 1.6rem; background: var(--wash); border-top: 3px solid var(--blue) }
 .note h3 { margin-bottom: .55rem; font-size: 1.7rem; line-height: 1.25 }
 .note p { margin-bottom: 1rem; color: var(--muted); line-height: 1.75 }
-.note .size { margin-bottom: 1.2rem; font-size: .85rem }
-.button { display: inline-block; padding: .62rem 1.1rem; background: var(--blue); border: 1px solid var(--blue); border-radius: 3px;
-          color: #fff; font-size: .9rem; font-weight: 500; text-decoration: none }
-.button:hover { background: #112f9e }
+.note .size { margin: 0; font-size: .85rem }
 .teaching { margin: .75rem 0 2rem; color: var(--muted) }
 .course { display: grid; grid-template-columns: 185px minmax(0, 1fr) 160px; gap: 2rem; padding: 1.55rem 0; border-bottom: 1px solid var(--line) }
 .teaching + .course { border-top: 1px solid var(--line) }
@@ -240,12 +256,12 @@ footer .shell { padding: 2.4rem 0 }
 """
 
 SCRIPT = """
-const name = document.title, links = [...document.querySelectorAll('.nav a')];
+const title = document.title, name = title.split(' · ')[0], links = [...document.querySelectorAll('.nav a')];
 function show() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   for (const link of links) link.toggleAttribute('aria-current', link === current);
   for (const page of document.querySelectorAll('.page')) page.classList.toggle('active', '#' + page.id === current.hash);
-  document.title = current === links[0] ? name : name + ' · ' + current.textContent;
+  document.title = current === links[0] ? title : name + ' · ' + current.textContent;
   scrollTo(0, 0);
 }
 addEventListener('hashchange', show);
@@ -294,18 +310,20 @@ def course(semester, title, lecturer, level, language):
             f"<div>{level}<br>{language}</div></article>\n")
 
 
-def talk(venue, place, *rest):
-    return f'<article class="talk"><div><strong>{venue}</strong>{place}</div><div>{body(*rest)}</div></article>\n'
+def talk(venue, place, month, *rest):
+    return f'<article class="talk"><div><strong>{venue}</strong>{place}<br>{month}</div><div>{body(*rest)}</div></article>\n'
 
 
 pdfs = sorted((HERE / "files").glob("*.pdf"), key=lambda pdf: pdf.stat().st_mtime)
+name, *info = entries(NOTES)[0]
 if pdfs:
+    name = f'<a href="files/{quote(pdfs[-1].name)}">{name}</a>'
     size = f'<p class="size">PDF · {pdfs[-1].stat().st_size / 1048576:.1f} MB</p>'
-    button = f'<a class="button" href="files/{quote(pdfs[-1].name)}">Read PDF</a>'
 else:
-    size, button = "", '<p class="missing">Put the PDF of the notes into the folder "files".</p>'
+    size = '<p class="missing">Put the PDF of the notes into the folder "files".</p>'
 
 biography = "".join(f"<p>{' '.join(lines)}</p>" for lines in entries(BIOGRAPHY))
+description = re.sub("<.+?>", "", biography.split("</p>")[0]).replace('"', "&quot;")
 interests = "".join(f"<li>{line}</li>" for line in entries(INTERESTS)[0])
 icon = quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#163ac4"/>'
              f'<text x="20" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="white">{NAME[0]}</text></svg>')
@@ -316,7 +334,9 @@ page.write_text(f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{NAME}</title>
+<title>{NAME} · Mathematics</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{ADDRESS}">
 <link rel="icon" href="data:image/svg+xml,{icon}">
 <style>{STYLE}</style>
 <noscript><style>.page {{ display: block }}</style></noscript>
@@ -327,7 +347,7 @@ page.write_text(f"""<!doctype html>
 </nav></header>
 <main class="shell">
 <section id="home" class="page">
-<div class="hero"><div><h1>{NAME}</h1>{biography}</div><img src="{PICTURE}" alt="{NAME}"></div>
+<div class="hero"><div><h1>{NAME}</h1>{biography}</div><div class="portrait"><img src="{PICTURE}" alt="{NAME}"><address><span>Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></address></div></div>
 <div class="research"><div><h2>Research interests</h2><p>My interests lie broadly in algebraic combinatorics.</p></div><ul>{interests}</ul></div>
 </section>
 <section id="papers" class="page">
@@ -335,7 +355,7 @@ page.write_text(f"""<!doctype html>
 {papers("Preprints", PREPRINTS)}{papers("Published", PUBLISHED)}</section>
 <section id="teaching" class="page">
 <p class="eyebrow">Resources &amp; courses</p><h1>Teaching &amp; notes</h1>
-<div class="note">{body(*entries(NOTES)[0])}{size}{button}</div>
+<div class="note">{body(name, *info)}{size}</div>
 <h2>Teaching at the University of Geneva</h2><p class="teaching">{typeset(TEACHING)}</p>
 {"".join(course(*lines) for lines in entries(COURSES))}</section>
 <section id="talks" class="page">
