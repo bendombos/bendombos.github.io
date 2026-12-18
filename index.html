@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benedek Dombos · Mathematics</title>
+<title>Benedek Dombos · Home</title>
 <meta name="description" content="I’m a PhD candidate in mathematics at the University of Geneva. My PhD advisor is Jehanne Dousse.">
 <link rel="canonical" href="https://bendombos.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23163ac4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2227%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2225%22%20fill%3D%22white%22%3EB%3C/text%3E%3C/svg%3E">
@@ -148,12 +148,12 @@ footer .shell { padding: 2.4rem 0 }
 </main>
 <footer><div class="shell">© 2026 Benedek Dombos</div></footer>
 <script>
-const title = document.title, name = title.split(' · ')[0], links = [...document.querySelectorAll('.nav a')];
+const name = document.title.split(' · ')[0], links = [...document.querySelectorAll('.nav a')];
 function show() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   for (const link of links) link.toggleAttribute('aria-current', link === current);
   for (const page of document.querySelectorAll('.page')) page.classList.toggle('active', '#' + page.id === current.hash);
-  document.title = current === links[0] ? title : name + ' · ' + current.textContent;
+  document.title = name + ' · ' + current.textContent;
   scrollTo(0, 0);
 }
 addEventListener('hashchange', show);

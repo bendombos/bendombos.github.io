@@ -255,12 +255,12 @@ footer .shell { padding: 2.4rem 0 }
 """
 
 SCRIPT = """
-const title = document.title, name = title.split(' · ')[0], links = [...document.querySelectorAll('.nav a')];
+const name = document.title.split(' · ')[0], links = [...document.querySelectorAll('.nav a')];
 function show() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   for (const link of links) link.toggleAttribute('aria-current', link === current);
   for (const page of document.querySelectorAll('.page')) page.classList.toggle('active', '#' + page.id === current.hash);
-  document.title = current === links[0] ? title : name + ' · ' + current.textContent;
+  document.title = name + ' · ' + current.textContent;
   scrollTo(0, 0);
 }
 addEventListener('hashchange', show);
@@ -333,7 +333,7 @@ page.write_text(f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{NAME} · Mathematics</title>
+<title>{NAME} · Home</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{ADDRESS}">
 <link rel="icon" href="data:image/svg+xml,{icon}">
